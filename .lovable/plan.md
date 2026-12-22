@@ -27,7 +27,7 @@ Create a trustworthy, mobile-friendly NGO website that helps visitors donate, vo
 - Use factual organization overview copy; do not invent founders, dates or a detailed founding story.
 - Prepare clearly identified team content slots without fabricated names or headshots. Hold public individual profiles until names, roles, bios and photos are supplied.
 - Show the supplied SCUML RN with no claim of independent verification.
-- Hold conflicting CAC/RC and street-address information until the open official-records question is answered. If held, show only Cross River State, Nigeria.
+- Use the user-confirmed record: No. 12 Mary Slessor, Calabar | RC: CAC/BNY/MHO/2024/1189. Present it as supplied registration information, not independently verified certification.
 
 ### Donate
 - Four impact outcomes and the exact tiers:
@@ -47,7 +47,7 @@ Create a trustworthy, mobile-friendly NGO website that helps visitors donate, vo
 - Donate cross-link.
 
 ### Contact
-- Email and both WhatsApp numbers from the brief, location card, and enquiry form.
+- Email and both WhatsApp numbers from the brief, location card for No. 12 Mary Slessor, Calabar, and enquiry form.
 - No invented social profiles, street addresses or response-time promises.
 
 ## Navigation
@@ -88,7 +88,7 @@ Sticky header: Home, About Us, Programs, Volunteer, Contact and Donate Now. Prog
 - Latest build checks and relevant tests pass; clean up only test submissions created for verification.
 
 ## Remaining content dependencies
-- Answer the existing official-records question before locking CAC/RC and street address.
+- Official address and registration are settled by the user: No. 12 Mary Slessor, Calabar | RC: CAC/BNY/MHO/2024/1189. Use them consistently on About, Contact and the footer.
 - Supply actual founding story and leadership profiles before those details appear publicly.
 - Confirm public-use permission for identifiable people in the outreach photos before publishing.
 - Supply social links only if they should appear; otherwise omit them.
