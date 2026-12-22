@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Use TanStack Start file routes and shared React presentation modules; this preserves the supported deployment stack.
+- Keep contact and volunteer writes in validated server functions with private Lovable Cloud tables; public visitors must never read submitted personal details.
+- Centralize organization details and donation tiers so all pages stay consistent.
