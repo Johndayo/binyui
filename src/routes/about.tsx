@@ -28,15 +28,13 @@ function AboutPage() {
             <Eyebrow>OUR PURPOSE</Eyebrow>
             <h2>Where hospitals are far, we go to the people.</h2>
             <p>
-              Binyui Mobile Health Outreach is a community-centered initiative
-              working to make basic healthcare, emergency support and health
-              education more accessible. We meet people where they are, listen to
-              what communities need and work alongside local partners.
+              Binyui Mobile Health Outreach is a community-centered initiative working to make basic
+              healthcare, emergency support and health education more accessible. We meet people
+              where they are, listen to what communities need and work alongside local partners.
             </p>
             <p>
-              Our work is grounded in dignity, compassion and the belief that
-              timely care and useful health knowledge should not depend on how far
-              someone lives from a hospital.
+              Our work is grounded in dignity, compassion and the belief that timely care and useful
+              health knowledge should not depend on how far someone lives from a hospital.
             </p>
             <Link to="/programs" className="button primary">
               Explore our programs <ArrowRight size={17} />
@@ -46,8 +44,8 @@ function AboutPage() {
             <HeartHandshake size={36} />
             <h3>Care is stronger when it is rooted in community.</h3>
             <p>
-              We work to connect people with care, practical information and
-              support that can make a lasting difference.
+              We work to connect people with care, practical information and support that can make a
+              lasting difference.
             </p>
           </div>
         </div>
@@ -59,9 +57,7 @@ function AboutPage() {
               <Eyebrow>IN THE COMMUNITY</Eyebrow>
               <h2>Outreach, one community at a time.</h2>
             </div>
-            <p className="section-side-note">
-              Replaceable image slots for outreach photography.
-            </p>
+            <p className="section-side-note">Replaceable image slots for outreach photography.</p>
           </div>
           <div className="photo-grid">
             {outreachPhotoSlots.map((slot) =>

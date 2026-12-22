@@ -42,25 +42,21 @@ function DonatePage() {
                   type="button"
                   aria-pressed={selected === tier.amount}
                 >
-                  {tier.amount === "₦50,000" && (
-                    <span className="featured-badge">FEATURED</span>
-                  )}
+                  {tier.amount === "₦50,000" && <span className="featured-badge">FEATURED</span>}
                   <span className="tier-amount">{tier.amount}</span>
                   <span className="tier-description">{tier.description}</span>
                   {selected === tier.amount && <Check className="tier-check" size={18} />}
                 </button>
               ))}
             </div>
-            <p className="form-note">
-              Donations are currently arranged directly with our team.
-            </p>
+            <p className="form-note">Donations are currently arranged directly with our team.</p>
           </div>
           <aside className="donate-panel">
             <span className="small-label">YOUR SELECTED GIFT</span>
             <strong className="selected-amount">{selected}</strong>
             <p>
-              Thank you for standing with communities that need accessible care.
-              Contact our team to arrange your contribution.
+              Thank you for standing with communities that need accessible care. Contact our team to
+              arrange your contribution.
             </p>
             <div className="coming-soon-option">
               <span>Paystack</span>

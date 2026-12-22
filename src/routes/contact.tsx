@@ -28,8 +28,13 @@ function ContactPage() {
             <Eyebrow>GET IN TOUCH</Eyebrow>
             <h2>We’re here to listen.</h2>
             <a className="contact-method" href={`mailto:${org.email}`}>
-              <span><Mail size={20} /></span>
-              <div><small>Email</small><strong>{org.email}</strong></div>
+              <span>
+                <Mail size={20} />
+              </span>
+              <div>
+                <small>Email</small>
+                <strong>{org.email}</strong>
+              </div>
             </a>
             <a
               className="contact-method"
@@ -37,8 +42,13 @@ function ContactPage() {
               target="_blank"
               rel="noreferrer"
             >
-              <span><MessageCircle size={20} /></span>
-              <div><small>WhatsApp · Nigeria</small><strong>+234 707 967 7218</strong></div>
+              <span>
+                <MessageCircle size={20} />
+              </span>
+              <div>
+                <small>WhatsApp · Nigeria</small>
+                <strong>+234 707 967 7218</strong>
+              </div>
             </a>
             <a
               className="contact-method"
@@ -46,12 +56,22 @@ function ContactPage() {
               target="_blank"
               rel="noreferrer"
             >
-              <span><Phone size={20} /></span>
-              <div><small>WhatsApp · Cameroon</small><strong>+237 674 269 027</strong></div>
+              <span>
+                <Phone size={20} />
+              </span>
+              <div>
+                <small>WhatsApp · Cameroon</small>
+                <strong>+237 674 269 027</strong>
+              </div>
             </a>
             <div className="contact-method contact-static">
-              <span><MapPin size={20} /></span>
-              <div><small>Location</small><strong>{org.address}</strong></div>
+              <span>
+                <MapPin size={20} />
+              </span>
+              <div>
+                <small>Location</small>
+                <strong>{org.address}</strong>
+              </div>
             </div>
             <div className="registration-note">
               <span>SCUML RN: {org.scuml}</span>

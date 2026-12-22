@@ -64,7 +64,9 @@ export function Header() {
       <div className="container header-inner">
         <Brand />
         <nav aria-label="Main navigation" className="desktop-nav">
-          <Link to="/" activeOptions={{ exact: true }}>Home</Link>
+          <Link to="/" activeOptions={{ exact: true }}>
+            Home
+          </Link>
           <Link to="/about">About Us</Link>
           <Link to="/programs">Programs</Link>
           <Link to="/volunteer">Volunteer</Link>
@@ -103,15 +105,23 @@ export function Footer() {
       <div className="container footer-grid">
         <div>
           <Brand footer />
-          <p>Where hospitals are far,<br />we go to the people.</p>
-          <span className="footer-location"><MapPin size={15} /> Cross River State, Nigeria</span>
+          <p>
+            Where hospitals are far,
+            <br />
+            we go to the people.
+          </p>
+          <span className="footer-location">
+            <MapPin size={15} /> Cross River State, Nigeria
+          </span>
         </div>
         <div>
           <h3>Explore</h3>
           <Link to="/">Home</Link>
           <Link to="/about">About Us</Link>
           <Link to="/programs">What We Do</Link>
-          <Link to="/#programs">Our Impact</Link>
+          <Link to="/" hash="programs">
+            Our Impact
+          </Link>
         </div>
         <div>
           <h3>Get involved</h3>
@@ -121,14 +131,33 @@ export function Footer() {
         </div>
         <div className="footer-contact">
           <h3>Get in touch</h3>
-          <a href={`mailto:${org.email}`}><Mail size={15} />{org.email}</a>
-          <a href={whatsapp("Hello Binyui, I would like to get in touch.")} target="_blank" rel="noreferrer">
-            <Phone size={15} />+234 707 967 7218
+          <a href={`mailto:${org.email}`}>
+            <Mail size={15} />
+            {org.email}
           </a>
-          <a href={whatsapp("Hello Binyui, I would like to get in touch.", true)} target="_blank" rel="noreferrer">
-            <Phone size={15} />+237 674 269 027
+          <a
+            href={whatsapp("Hello Binyui, I would like to get in touch.")}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Phone size={15} />
+            +234 707 967 7218
           </a>
-          <p>{org.address}<br />RC: {org.registration}<br />SCUML RN: {org.scuml}</p>
+          <a
+            href={whatsapp("Hello Binyui, I would like to get in touch.", true)}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <Phone size={15} />
+            +237 674 269 027
+          </a>
+          <p>
+            {org.address}
+            <br />
+            RC: {org.registration}
+            <br />
+            SCUML RN: {org.scuml}
+          </p>
         </div>
       </div>
       <div className="container footer-bottom">
@@ -145,16 +174,22 @@ export function ClosingCTA() {
       <div className="container closing">
         <div>
           <span className="small-label">A LITTLE CARE. A LASTING DIFFERENCE.</span>
-          <h2>Together, we can reach<br />the next 10,000 lives.</h2>
+          <h2>
+            Together, we can reach
+            <br />
+            the next 10,000 lives.
+          </h2>
           <p>Every gift, every hour, every helping hand brings us closer.</p>
         </div>
         <div className="closing-actions">
-          <Link to="/donate" className="button donate">Donate to Save a Life <Arrow /></Link>
+          <Link to="/donate" className="button donate">
+            Donate to Save a Life <Arrow />
+          </Link>
           <Link to="/volunteer" className="button light-outline">
             Become a Volunteer <ArrowRight size={17} />
           </Link>
         </div>
-          <HeartHandshake className="closing-art" size={240} strokeWidth={0.6} />
+        <HeartHandshake className="closing-art" size={240} strokeWidth={0.6} />
       </div>
     </section>
   );

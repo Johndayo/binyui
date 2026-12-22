@@ -51,7 +51,9 @@ function VolunteerPage() {
           <div className="role-grid">
             {roles.map(({ icon: RoleIcon, title, text }) => (
               <article className="role-card" key={title}>
-                <span className="program-icon"><RoleIcon size={24} /></span>
+                <span className="program-icon">
+                  <RoleIcon size={24} />
+                </span>
                 <h3>{title}</h3>
                 <p>{text}</p>
               </article>
@@ -60,8 +62,8 @@ function VolunteerPage() {
           <div className="benefit-strip">
             <HeartHandshake size={24} />
             <p>
-              Serve with purpose, learn alongside a compassionate team and help
-              build healthier communities.
+              Serve with purpose, learn alongside a compassionate team and help build healthier
+              communities.
             </p>
           </div>
         </div>
@@ -75,9 +77,21 @@ function VolunteerPage() {
             </div>
           </div>
           <ol className="join-steps">
-            <li><span>01</span><h3>Tell us about yourself</h3><p>Share your location, skills and email in the form below.</p></li>
-            <li><span>02</span><h3>Connect with our team</h3><p>We will follow up to learn more and discuss where you can help.</p></li>
-            <li><span>03</span><h3>Get ready to serve</h3><p>We will coordinate next steps and upcoming outreach opportunities.</p></li>
+            <li>
+              <span>01</span>
+              <h3>Tell us about yourself</h3>
+              <p>Share your location, skills and email in the form below.</p>
+            </li>
+            <li>
+              <span>02</span>
+              <h3>Connect with our team</h3>
+              <p>We will follow up to learn more and discuss where you can help.</p>
+            </li>
+            <li>
+              <span>03</span>
+              <h3>Get ready to serve</h3>
+              <p>We will coordinate next steps and upcoming outreach opportunities.</p>
+            </li>
           </ol>
         </div>
       </section>
@@ -87,8 +101,8 @@ function VolunteerPage() {
             <Eyebrow>TAKE THE FIRST STEP</Eyebrow>
             <h2>We’d love to meet you.</h2>
             <p>
-              Complete the form and our team will be in touch. You can also send
-              the same details directly through WhatsApp.
+              Complete the form and our team will be in touch. You can also send the same details
+              directly through WhatsApp.
             </p>
             <Link to="/contact" className="text-link">
               Have a question? Contact us <ArrowRight size={17} />

@@ -42,8 +42,8 @@ function HomePage() {
           <Eyebrow>CARE THAT MEETS YOU WHERE YOU ARE</Eyebrow>
           <h1>Where hospitals are far, we go to the people.</h1>
           <p>
-            Bringing compassionate healthcare, emergency support and practical
-            health education to underserved communities.
+            Bringing compassionate healthcare, emergency support and practical health education to
+            underserved communities.
           </p>
           <div className="hero-actions">
             <Link to="/programs" className="button light-button">
@@ -82,8 +82,8 @@ function HomePage() {
             <span className="small-label">PARTNERSHIP CALL</span>
             <h2>YALI Beyond the Pitch 2026</h2>
             <p>
-              We are seeking partners who believe in taking health and opportunity
-              beyond the sidelines and into the communities that need them.
+              We are seeking partners who believe in taking health and opportunity beyond the
+              sidelines and into the communities that need them.
             </p>
           </div>
           <Link to="/contact" className="text-link">
