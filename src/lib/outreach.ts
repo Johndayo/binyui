@@ -68,11 +68,7 @@ export const volunteerSchema = z.object({
   name,
   location: z.string().trim().min(2, "Please enter your location.").max(150),
   skill: z.string().trim().min(2, "Please enter your skill or preferred role.").max(150),
-  contact: z
-    .string()
-    .trim()
-    .email("Please enter a valid email address.")
-    .max(255),
+  contact: z.string().trim().email("Please enter a valid email address.").max(255),
   trap,
 });
 export function whatsapp(message: string, international = false) {
