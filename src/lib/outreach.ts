@@ -71,13 +71,8 @@ export const volunteerSchema = z.object({
   contact: z
     .string()
     .trim()
-    .max(255)
-    .refine(
-      (v) =>
-        z.email().safeParse(v).success ||
-        (/^\+?[\d\s()-]{7,25}$/.test(v) && v.replace(/\D/g, "").length >= 7),
-      "Please enter a valid phone number or email address.",
-    ),
+    .email("Please enter a valid email address.")
+    .max(255),
   trap,
 });
 export function whatsapp(message: string, international = false) {

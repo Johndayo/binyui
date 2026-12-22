@@ -70,6 +70,7 @@ export function Header() {
           <Link to="/about">About Us</Link>
           <Link to="/programs">Programs</Link>
           <Link to="/volunteer">Volunteer</Link>
+          <Link to="/donate">Donate</Link>
           <Link to="/contact">Contact</Link>
         </nav>
         <Link to="/donate" className="button donate header-donate">
