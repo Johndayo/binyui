@@ -33,6 +33,9 @@ function Home() {
             <Link to="/volunteer" className="button outline">
               Volunteer With Us <Arrow />
             </Link>
+            <Link to="/donate" className="button primary">
+              Donate to Save a Life <Arrow />
+            </Link>
           </div>
           <div className="hero-proof">
             <span className="proof-icon">

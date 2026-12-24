@@ -70,6 +70,7 @@ export function Header() {
           <Link to="/programs">Programs</Link>
           <Link to="/missions">Missions &amp; Reports</Link>
           <Link to="/volunteer">Volunteer</Link>
+          <Link to="/donate">Donate</Link>
           <Link to="/contact">Contact</Link>
         </nav>
         <button
@@ -89,6 +90,7 @@ export function Header() {
           <Link to="/programs">Programs</Link>
           <Link to="/missions">Missions &amp; Reports</Link>
           <Link to="/volunteer">Volunteer</Link>
+          <Link to="/donate">Donate</Link>
           <Link to="/contact">Contact</Link>
         </nav>
       )}
@@ -124,6 +126,7 @@ export function Footer() {
         <div>
           <h3>Get involved</h3>
           <Link to="/volunteer">Volunteer</Link>
+          <Link to="/donate">Donate</Link>
           <Link to="/contact">Partner With Us</Link>
         </div>
         <div className="footer-contact">
@@ -181,6 +184,9 @@ export function ClosingCTA() {
         <div className="closing-actions">
           <Link to="/volunteer" className="button light-outline">
             Become a Volunteer <ArrowRight size={17} />
+          </Link>
+          <Link to="/donate" className="button light-outline">
+            Donate Now <ArrowRight size={17} />
           </Link>
         </div>
         <HeartHandshake className="closing-art" size={240} strokeWidth={0.6} />

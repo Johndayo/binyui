@@ -25,11 +25,11 @@ describe("App routing", () => {
     }
   });
 
-  it("redirects the disabled donate route to home", async () => {
+  it("keeps the donate route available", async () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
     await router.navigate({ to: "/donate" });
 
-    expect(router.state.location.pathname).toBe("/");
+    expect(router.state.location.pathname).toBe("/donate");
   });
 });

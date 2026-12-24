@@ -1,11 +1,8 @@
-import { createFileRoute, Link, redirect } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { Check, Heart, LockKeyhole, Package, MessageCircle } from 'lucide-react';
 import { Arrow, Eyebrow, Icon, PageIntro } from '@/components/outreach/shared';
 import { pageHead, tiers, whatsapp } from '@/lib/outreach';
 export const Route = createFileRoute('/donate')({
-  beforeLoad: () => {
-    throw redirect({ to: "/" });
-  },
   head: () => pageHead('Donate To Save A Life', 'Help fund free treatment, first aid kits and community healthcare through Binyui.'),
   component: Donate
 });
