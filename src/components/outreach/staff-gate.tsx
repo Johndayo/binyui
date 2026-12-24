@@ -18,39 +18,50 @@ export function StaffGate({ children }: { children: ReactNode }) {
     let active = true;
 
     async function verifyStaffSession() {
-      const { data, error } = await supabase.auth.getSession();
-      if (!active) return;
-      if (error) {
-        setState({ status: "error", message: `Could not verify your session: ${error.message}` });
-        return;
-      }
-      if (!data.session) {
-        void router.navigate({ to: "/login", replace: true });
-        return;
-      }
+      try {
+        const { data, error } = await supabase.auth.getSession();
+        if (!active) return;
+        if (error) {
+          setState({ status: "error", message: `Could not verify your session: ${error.message}` });
+          return;
+        }
+        if (!data.session) {
+          void router.navigate({ to: "/login", replace: true });
+          return;
+        }
 
-      const { data: profile, error: profileError } = await supabase
-        .from("profiles")
-        .select("id,email,full_name,role,created_at")
-        .eq("id", data.session.user.id)
-        .maybeSingle();
-      if (!active) return;
-      if (profileError) {
-        setState({
-          status: "error",
-          message: `Could not load your staff profile: ${profileError.message}`,
-        });
-        return;
-      }
-      if (!profile || (profile.role !== "chairman" && profile.role !== "staff")) {
-        setState({
-          status: "error",
-          message: "Your account does not have an active staff or Chairman profile.",
-        });
-        return;
-      }
+        const { data: profile, error: profileError } = await supabase
+          .from("profiles")
+          .select("id,email,full_name,role,created_at")
+          .eq("id", data.session.user.id)
+          .maybeSingle();
+        if (!active) return;
+        if (profileError) {
+          setState({
+            status: "error",
+            message: `Could not load your staff profile: ${profileError.message}`,
+          });
+          return;
+        }
+        if (!profile || (profile.role !== "chairman" && profile.role !== "staff")) {
+          setState({
+            status: "error",
+            message: "Your account does not have an active staff or Chairman profile.",
+          });
+          return;
+        }
 
-      setState({ status: "ready", profile });
+        setState({ status: "ready", profile });
+      } catch (error) {
+        if (active) {
+          setState({
+            status: "error",
+            message: `Could not verify staff access: ${
+              error instanceof Error ? error.message : "request failed"
+            }`,
+          });
+        }
+      }
     }
 
     void verifyStaffSession();

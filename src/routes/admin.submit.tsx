@@ -125,6 +125,14 @@ function MissionSubmissionForm() {
       for (const photo of photos) {
         const extension = photo.name.split(".").pop()?.toLowerCase() ?? "";
         const contentType = imageContentTypes[extension];
+        if (!contentType) {
+          const cleanupErrors = await removeUploadedObjects(uploaded);
+          const cleanupMessage = cleanupErrors.length
+            ? ` File cleanup failed: ${cleanupErrors.join("; ")}.`
+            : "";
+          setFeedback(`Unsupported photo format: ${photo.name}.${cleanupMessage}`);
+          return;
+        }
         const path = `${profile.id}/${crypto.randomUUID()}.${extension}`;
         const { error } = await supabase.storage.from("mission-photos").upload(path, photo, {
           contentType,

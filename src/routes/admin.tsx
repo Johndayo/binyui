@@ -114,12 +114,18 @@ function MissionReviewQueue() {
 
   async function signOut() {
     setMessage("");
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      setMessage(`Could not sign out: ${error.message}`);
-      return;
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) {
+        setMessage(`Could not sign out: ${error.message}`);
+        return;
+      }
+      await router.navigate({ to: "/login", replace: true });
+    } catch (error) {
+      setMessage(
+        error instanceof Error ? `Could not sign out: ${error.message}` : "Could not sign out.",
+      );
     }
-    await router.navigate({ to: "/login", replace: true });
   }
 
   return (

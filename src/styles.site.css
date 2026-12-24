@@ -246,6 +246,19 @@ textarea[aria-invalid="true"] {
   font-weight: 600;
 }
 
+.footer-grid > div > a.footer-staff-link {
+  margin-top: 18px;
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+.report-location {
+  display: block;
+  margin-top: 8px;
+  color: color-mix(in oklch, var(--background) 72%, transparent);
+  font-size: 11px;
+}
+
 .admin-panel {
   max-width: 900px;
   margin: 0 auto;
@@ -260,16 +273,12 @@ textarea[aria-invalid="true"] {
   max-width: 560px;
 }
 
-.admin-notice {
-  margin: 0 0 24px;
-  padding: 14px 16px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: var(--secondary);
-  color: var(--foreground);
-  font-size: 12px;
-  line-height: 1.6;
-  overflow-wrap: anywhere;
+.admin-route-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
 .admin-status-grid {
@@ -327,9 +336,13 @@ textarea[aria-invalid="true"] {
 }
 
 .admin-record p,
-.draft-preview p {
+.admin-record-body {
   font-size: 13px;
   overflow-wrap: anywhere;
+}
+
+.admin-record-body {
+  white-space: pre-wrap;
 }
 
 .admin-record-type,
@@ -404,21 +417,6 @@ textarea[aria-invalid="true"] {
   font-size: 11px;
   line-height: 1.5;
   overflow-wrap: anywhere;
-}
-
-.draft-preview {
-  margin-top: 24px;
-}
-
-.draft-preview h2 {
-  font-size: 20px;
-}
-
-.draft-preview > span {
-  color: var(--primary);
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: capitalize;
 }
 
 @media (max-width: 1050px) {
@@ -541,8 +539,7 @@ textarea[aria-invalid="true"] {
   }
 
   .admin-panel,
-  .admin-record,
-  .draft-preview {
+  .admin-record {
     padding: 18px;
   }
 
