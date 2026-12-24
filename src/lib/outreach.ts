@@ -4,8 +4,8 @@ export const org = {
   email: "binyuimobilehealthoutreach@gmail.com",
   nigeria: "2347079677218",
   international: "237674269027",
-  address: "Calabar address to be confirmed",
-  registration: "RC number to be confirmed",
+  address: "No. 12 Mary Slessor, Calabar",
+  registration: "CAC/BNY/MHO/2024/1189",
   scuml: "SC 091401521",
 };
 export const tiers = [
@@ -68,7 +68,7 @@ export const volunteerSchema = z.object({
   name,
   location: z.string().trim().min(2, "Please enter your location.").max(150),
   skill: z.string().trim().min(2, "Please enter your skill or preferred role.").max(150),
-  contact: z.string().trim().email("Please enter a valid email address.").max(255),
+  contact: z.string().trim().max(255).refine(value => z.email().safeParse(value).success || (/^\+?[\d\s()-]{7,25}$/.test(value) && value.replace(/\D/g, '').length >= 7), "Please enter a valid phone number or email address."),
   trap,
 });
 export function whatsapp(message: string, international = false) {

@@ -87,7 +87,7 @@ export function OutreachForm({ volunteer = false }: { volunteer?: boolean }) {
       {volunteer ? (
         <>
           {field("Skill or preferred role", "skill", "text", "How would you like to help?")}
-          {field("Email address", "contact", "email", "you@example.com")}
+          {field("Phone number or email", "contact", "text", "How can we reach you?")}
         </>
       ) : (
         <label className="field">
