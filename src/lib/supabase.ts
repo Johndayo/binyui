@@ -18,6 +18,21 @@ type MissionReportInsert = Omit<MissionReportRow, "id" | "created_at"> & {
   created_at?: string;
 };
 
+export type VolunteerSubmissionRow = {
+  id: string;
+  name: string;
+  location: string;
+  skill: string;
+  contact: string;
+  created_at: string;
+  email?: string | null;
+  country?: string | null;
+  phone?: string | null;
+  whatsapp_number?: string | null;
+  role?: string | null;
+  interest?: string | null;
+};
+
 type Table<Row, Insert, Update> = {
   Row: Row;
   Insert: Insert;
@@ -34,6 +49,14 @@ type OutreachDatabase = {
         Partial<Omit<StaffProfile, "id">>
       >;
       missions_reports: Table<MissionReportRow, MissionReportInsert, Partial<MissionReportInsert>>;
+      volunteer_submissions: Table<
+        VolunteerSubmissionRow,
+        Omit<VolunteerSubmissionRow, "id" | "created_at"> & {
+          id?: string;
+          created_at?: string;
+        },
+        Partial<VolunteerSubmissionRow>
+      >;
     };
     Views: Record<never, never>;
     Functions: Record<never, never>;
