@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
-import { Eyebrow, Icon, PageIntro, SiteLayout } from "@/components/outreach/shared";
+import { Eyebrow, Icon, PageIntro } from "@/components/outreach/shared";
 import { pageHead, programs } from "@/lib/outreach";
 
 export const Route = createFileRoute("/programs")({
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/programs")({
 
 function ProgramsPage() {
   return (
-    <SiteLayout>
+    <>
       <PageIntro
         eyebrow="OUR PROGRAMS"
         title="Practical care. Meaningful impact."
@@ -57,6 +57,6 @@ function ProgramsPage() {
           </div>
         </div>
       </section>
-    </SiteLayout>
+    </>
   );
 }

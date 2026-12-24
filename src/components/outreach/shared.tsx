@@ -216,19 +216,3 @@ export function PageIntro({
   );
 }
 
-export function SiteLayout({
-  children,
-  closing = false,
-}: {
-  children: ReactNode;
-  closing?: boolean;
-}) {
-  return (
-    <>
-      <Header />
-      <main>{children}</main>
-      {closing && <ClosingCTA />}
-      <Footer />
-    </>
-  );
-}
