@@ -16,8 +16,8 @@ Official website for **Binyui Mobile Health Outreach**, a medical NGO based in C
 - **Contact:** Inquiry form and official contact details.
 
 ## Local Setup
-git clone https://github.com/Johndayo/document-companion.git
-cd document-companion
+git clone https://github.com/Johndayo/binyui.git binyui-mobile-health-outreach
+cd binyui-mobile-health-outreach
 npm install
 npm run dev
 
