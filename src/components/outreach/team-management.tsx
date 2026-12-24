@@ -64,7 +64,7 @@ export function TeamManagement() {
         const { data, error: functionError } = await supabase.functions.invoke("invite-staff", {
           body: { action: "list" },
         });
-        if (functionError) throw new Error(functionError.message);
+        if (functionError) throw functionError;
         const result = membersResponseSchema.safeParse(data);
         if (!result.success) throw new Error("The staff list response was invalid.");
         if (active) setMembers(result.data.members);
@@ -96,7 +96,7 @@ export function TeamManagement() {
       const { data, error: functionError } = await supabase.functions.invoke("invite-staff", {
         body: { email: email.trim(), full_name: fullName.trim(), role },
       });
-      if (functionError) throw new Error(functionError.message);
+      if (functionError) throw functionError;
       const result = inviteResponseSchema.safeParse(data);
       if (!result.success) throw new Error("The staff invite response was invalid.");
       setMembers((current) => [
