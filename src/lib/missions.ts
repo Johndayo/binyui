@@ -1,4 +1,9 @@
-export const missionSubmissionTypes = ["mission_report", "fundraiser", "field_update"] as const;
+export const missionSubmissionTypes = [
+  "mission_report",
+  "project",
+  "fundraiser",
+  "field_update",
+] as const;
 export const missionSubmissionStatuses = ["draft", "pending", "approved", "rejected"] as const;
 
 export type MissionSubmission = {
