@@ -5,6 +5,7 @@ import { Check, LogOut, X } from "lucide-react";
 import { AdminAnalytics } from "@/components/outreach/admin-analytics";
 import { PageIntro } from "@/components/outreach/shared";
 import { StaffGate, useStaffProfile } from "@/components/outreach/staff-gate";
+import { TeamManagement } from "@/components/outreach/team-management";
 import { VolunteerDirectory } from "@/components/outreach/volunteer-directory";
 import { pageHead } from "@/lib/outreach";
 import type { MissionSubmission } from "@/lib/missions";
@@ -12,7 +13,7 @@ import { supabase, type VolunteerSubmissionRow } from "@/lib/supabase";
 
 type AdminMissionSubmission = MissionSubmission & { created_at: string };
 type Period = "weekly" | "monthly";
-type AdminTab = "missions" | "volunteers";
+type AdminTab = "missions" | "volunteers" | "team";
 
 const reviewStatuses: MissionSubmission["status"][] = ["pending", "approved", "rejected", "draft"];
 const pageSize = 500;
@@ -230,6 +231,19 @@ function MissionReviewQueue() {
               Volunteers
             </button>
           )}
+          {canViewVolunteers && (
+            <button
+              id="team-tab"
+              className={activeTab === "team" ? "active" : ""}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === "team"}
+              aria-controls="team-panel"
+              onClick={() => setActiveTab("team")}
+            >
+              Team / Manage Staff
+            </button>
+          )}
         </div>
 
         {actionMessage && (
@@ -329,7 +343,7 @@ function MissionReviewQueue() {
               </div>
             )}
           </section>
-        ) : (
+        ) : activeTab === "volunteers" ? (
           canViewVolunteers && (
             <section id="volunteers-panel" role="tabpanel" aria-labelledby="volunteers-tab">
               <VolunteerDirectory
@@ -337,6 +351,12 @@ function MissionReviewQueue() {
                 loading={volunteersLoading}
                 error={volunteersError}
               />
+            </section>
+          )
+        ) : (
+          canViewVolunteers && (
+            <section id="team-panel" role="tabpanel" aria-labelledby="team-tab">
+              <TeamManagement />
             </section>
           )
         )}
