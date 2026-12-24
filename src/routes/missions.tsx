@@ -8,6 +8,8 @@ import { pageHead, programs } from "@/lib/outreach";
 import type { MissionSubmission } from "@/lib/missions";
 import { supabase } from "@/lib/supabase";
 
+type PublicMissionSubmission = Omit<MissionSubmission, "submitted_by">;
+
 export const Route = createFileRoute("/missions")({
   head: () =>
     pageHead(
@@ -18,7 +20,7 @@ export const Route = createFileRoute("/missions")({
 });
 
 function MissionsPage() {
-  const [submissions, setSubmissions] = useState<MissionSubmission[]>([]);
+  const [submissions, setSubmissions] = useState<PublicMissionSubmission[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
@@ -30,7 +32,7 @@ function MissionsPage() {
         const { data, error: queryError } = await supabase
           .from("missions_reports")
           .select(
-            "id,title,type,location_lga,event_date,summary,body,pdf_url,photo_urls,submitted_by,status,published_at",
+            "id,title,type,location_lga,event_date,summary,body,pdf_url,photo_urls,status,published_at",
           )
           .eq("status", "approved")
           .order("published_at", { ascending: false });

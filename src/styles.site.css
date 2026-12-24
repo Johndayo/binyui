@@ -314,8 +314,7 @@ textarea[aria-invalid="true"] {
 }
 
 .admin-record,
-.admin-empty,
-.draft-preview {
+.admin-empty {
   min-width: 0;
   padding: 20px;
   border: 1px solid var(--border);
