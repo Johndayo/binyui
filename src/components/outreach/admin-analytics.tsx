@@ -16,6 +16,8 @@ import {
 } from "recharts";
 
 import type { MissionSubmission } from "@/lib/missions";
+import { getMissionDisplayType, getMissionTypeLabel } from "@/lib/mission-content";
+import { missionSubmissionTypes } from "@/lib/missions";
 import type { VolunteerSubmissionRow } from "@/lib/supabase";
 
 type Period = "weekly" | "monthly";
@@ -125,9 +127,9 @@ export function AdminAnalytics({
   );
   const submissionTypes = useMemo(
     () =>
-      (["mission_report", "fundraiser", "field_update"] as const).map((type) => ({
-        type: type.replaceAll("_", " "),
-        count: missions.filter((mission) => mission.type === type).length,
+      missionSubmissionTypes.map((type) => ({
+        type: getMissionTypeLabel(type),
+        count: missions.filter((mission) => getMissionDisplayType(mission) === type).length,
       })),
     [missions],
   );
