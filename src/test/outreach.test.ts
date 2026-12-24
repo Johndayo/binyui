@@ -13,21 +13,32 @@ describe("outreach enquiries", () => {
       }).success,
     ).toBe(true);
   });
-  it("accepts a phone or email for volunteers but rejects invalid contact details", () => {
-    const data = { name: "Ada", location: "Calabar", skill: "Nurse" };
-    expect(volunteerSchema.safeParse({ ...data, contact: "+234 707 967 7218" }).success).toBe(true);
-    expect(volunteerSchema.safeParse({ ...data, contact: "ada@example.com" }).success).toBe(true);
-    expect(volunteerSchema.safeParse({ ...data, contact: "abc" }).success).toBe(false);
+  it("requires valid phone and WhatsApp numbers, a Cross River LGA, and skill", () => {
+    const data = {
+      name: "Ada",
+      lga: "Calabar South",
+      phone: "+234 707 967 7218",
+      whatsappNumber: "+234 800 111 2233",
+      skill: "Nurse",
+    };
+    expect(volunteerSchema.safeParse(data).success).toBe(true);
+    expect(volunteerSchema.safeParse({ ...data, phone: "not a phone" }).success).toBe(false);
+    expect(volunteerSchema.safeParse({ ...data, whatsappNumber: "123" }).success).toBe(false);
+    expect(volunteerSchema.safeParse({ ...data, lga: "Lagos" }).success).toBe(false);
   });
   it("shares encoded volunteer details with the supplied Nigeria contact", () => {
     const url = volunteerWhatsapp({
       name: "Ada & Jane",
-      location: "Calabar",
+      lga: "Calabar South",
+      phone: "+234 707 967 7218",
+      whatsappNumber: "+234 800 111 2233",
       skill: "Nurse",
-      contact: "ada@example.com",
     });
     expect(url).toMatch(/^https:\/\/wa.me\/2347079677218\?text=/);
     expect(decodeURIComponent(url)).toContain("Name: Ada & Jane");
+    expect(decodeURIComponent(url)).toContain("Phone: +234 707 967 7218");
+    expect(decodeURIComponent(url)).toContain("WhatsApp: +234 800 111 2233");
+    expect(decodeURIComponent(url)).toContain("LGA: Calabar South");
     expect(url).toContain("%26");
   });
   it("uses the supplied international contact when requested", () => {

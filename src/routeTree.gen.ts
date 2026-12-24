@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DonateRouteImport } from './routes/donate'
+import { Route as MissionsRouteImport } from './routes/missions'
 import { Route as ProgramsRouteImport } from './routes/programs'
 import { Route as VolunteerRouteImport } from './routes/volunteer'
 
@@ -36,6 +37,11 @@ const DonateRoute = DonateRouteImport.update({
   path: '/donate',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MissionsRoute = MissionsRouteImport.update({
+  id: '/missions',
+  path: '/missions',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProgramsRoute = ProgramsRouteImport.update({
   id: '/programs',
   path: '/programs',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/donate': typeof DonateRoute
+  '/missions': typeof MissionsRoute
   '/programs': typeof ProgramsRoute
   '/volunteer': typeof VolunteerRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/donate': typeof DonateRoute
+  '/missions': typeof MissionsRoute
   '/programs': typeof ProgramsRoute
   '/volunteer': typeof VolunteerRoute
 }
@@ -69,21 +77,36 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/donate': typeof DonateRoute
+  '/missions': typeof MissionsRoute
   '/programs': typeof ProgramsRoute
   '/volunteer': typeof VolunteerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/about' | '/contact' | '/donate' | '/programs' | '/volunteer'
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/donate'
+    | '/missions'
+    | '/programs'
+    | '/volunteer'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/contact' | '/donate' | '/programs' | '/volunteer'
+  to:
+    | '/'
+    | '/about'
+    | '/contact'
+    | '/donate'
+    | '/missions'
+    | '/programs'
+    | '/volunteer'
   id:
     | '__root__'
     | '/'
     | '/about'
     | '/contact'
     | '/donate'
+    | '/missions'
     | '/programs'
     | '/volunteer'
   fileRoutesById: FileRoutesById
@@ -93,6 +116,7 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   DonateRoute: typeof DonateRoute
+  MissionsRoute: typeof MissionsRoute
   ProgramsRoute: typeof ProgramsRoute
   VolunteerRoute: typeof VolunteerRoute
 }
@@ -127,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DonateRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/missions': {
+      id: '/missions'
+      path: '/missions'
+      fullPath: '/missions'
+      preLoaderRoute: typeof MissionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/programs': {
       id: '/programs'
       path: '/programs'
@@ -149,6 +180,7 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   DonateRoute: DonateRoute,
+  MissionsRoute: MissionsRoute,
   ProgramsRoute: ProgramsRoute,
   VolunteerRoute: VolunteerRoute,
 }
