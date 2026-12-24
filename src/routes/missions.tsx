@@ -4,6 +4,7 @@ import { ArrowRight, FileText } from "lucide-react";
 import { Eyebrow, Icon, PageIntro } from "@/components/outreach/shared";
 import { photos } from "@/components/outreach/media";
 import { pageHead, programs } from "@/lib/outreach";
+import { missionSubmissions } from "@/lib/missions";
 
 export const Route = createFileRoute("/missions")({
   head: () =>
@@ -15,6 +16,10 @@ export const Route = createFileRoute("/missions")({
 });
 
 function MissionsPage() {
+  const approvedSubmissions = missionSubmissions.filter(
+    (submission) => submission.status === "approved",
+  );
+
   return (
     <>
       <PageIntro
@@ -24,18 +29,45 @@ function MissionsPage() {
       />
       <section className="section container">
         <div className="mission-overview-grid">
-          <article className="report-card">
-            <span className="report-card-icon">
-              <FileText size={26} aria-hidden="true" />
-            </span>
-            <div>
-              <span className="report-status">Report pending upload</span>
-              <h2>Freedom 250 Report</h2>
-              <p>
-                The report will be available here when its PDF is added to the Binyui website.
-              </p>
-            </div>
-          </article>
+          {approvedSubmissions.length ? (
+            approvedSubmissions.map((submission) => (
+              <article className="report-card" key={submission.id}>
+                <span className="report-card-icon">
+                  <FileText size={26} aria-hidden="true" />
+                </span>
+                <div>
+                  <span className="report-status">{submission.type.replaceAll("_", " ")}</span>
+                  <h2>{submission.title}</h2>
+                  <p>{submission.summary}</p>
+                  {submission.pdf_url && (
+                    <a className="button light-outline" href={submission.pdf_url}>
+                      View report
+                    </a>
+                  )}
+                  {submission.photo_urls.length > 0 && (
+                    <div className="mission-gallery">
+                      {submission.photo_urls.map((photoUrl) => (
+                        <img src={photoUrl} alt="" key={photoUrl} loading="lazy" />
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))
+          ) : (
+            <article className="report-card">
+              <span className="report-card-icon">
+                <FileText size={26} aria-hidden="true" />
+              </span>
+              <div>
+                <span className="report-status">Report pending upload</span>
+                <h2>Freedom 250 Report</h2>
+                <p>
+                  The report will be available here when its PDF is added to the Binyui website.
+                </p>
+              </div>
+            </article>
+          )}
           <article className="mission-summary">
             <Eyebrow>CALABAR SOUTH PILOT</Eyebrow>
             <h2>Community health support, closer to home.</h2>

@@ -246,6 +246,181 @@ textarea[aria-invalid="true"] {
   font-weight: 600;
 }
 
+.admin-panel {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--background);
+  box-shadow: var(--shadow);
+}
+
+.login-panel {
+  max-width: 560px;
+}
+
+.admin-notice {
+  margin: 0 0 24px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--secondary);
+  color: var(--foreground);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.admin-status-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.admin-status-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  font-size: 20px;
+  text-transform: capitalize;
+}
+
+.admin-status-section h2 span {
+  display: grid;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  place-items: center;
+  border-radius: 99px;
+  background: var(--secondary);
+  color: var(--primary);
+  font-size: 12px;
+}
+
+.admin-record-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+}
+
+.admin-record,
+.admin-empty,
+.draft-preview {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--background);
+}
+
+.admin-record-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.admin-record h3 {
+  margin-top: 8px;
+  font-size: 17px;
+}
+
+.admin-record p,
+.draft-preview p {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.admin-record-type,
+.status-pill {
+  flex: 0 0 auto;
+  max-width: 100%;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: var(--secondary);
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.status-pill {
+  display: inline-block;
+}
+
+.status-approved {
+  background: color-mix(in oklch, green 12%, var(--background));
+  color: green;
+}
+
+.status-rejected {
+  background: color-mix(in oklch, var(--warm) 14%, var(--background));
+  color: var(--warm);
+}
+
+.admin-record dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.admin-record dl div {
+  min-width: 0;
+}
+
+.admin-record dt {
+  color: var(--muted-foreground);
+  font-size: 10px;
+}
+
+.admin-record dd {
+  margin: 2px 0 0;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.review-actions .button {
+  min-width: 110px;
+}
+
+.admin-empty {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+
+.upload-help {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.draft-preview {
+  margin-top: 24px;
+}
+
+.draft-preview h2 {
+  font-size: 20px;
+}
+
+.draft-preview > span {
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
 @media (max-width: 1050px) {
   .program-detail-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -363,5 +538,15 @@ textarea[aria-invalid="true"] {
   .report-card,
   .mission-summary {
     padding: 22px;
+  }
+
+  .admin-panel,
+  .admin-record,
+  .draft-preview {
+    padding: 18px;
+  }
+
+  .admin-record-heading {
+    flex-direction: column;
   }
 }
