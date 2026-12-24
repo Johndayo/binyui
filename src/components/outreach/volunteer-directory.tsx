@@ -43,7 +43,7 @@ export function VolunteerDirectory({ volunteers, loading, error }: VolunteerDire
       ),
     [volunteers],
   );
-  const columns = rows.length ? Object.keys(rows[0]) : fallbackColumns;
+  const columns = rows[0] ? Object.keys(rows[0]) : fallbackColumns;
   const filteredRows = rows.filter((row) =>
     Object.values(row).some((value) => value.toLowerCase().includes(search.trim().toLowerCase())),
   );
@@ -111,7 +111,7 @@ export function VolunteerDirectory({ volunteers, loading, error }: VolunteerDire
             </thead>
             <tbody>
               {filteredRows.map((row, index) => (
-                <tr key={row.id || `${row.created_at}-${index}`}>
+                <tr key={row["id"] || `${row["created_at"]}-${index}`}>
                   {columns.map((column) => (
                     <td key={column}>{row[column]}</td>
                   ))}
