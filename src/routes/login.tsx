@@ -19,6 +19,11 @@ function LoginPage() {
   const [busy, setBusy] = useState(false);
   const router = useRouter();
 
+  async function clearUnauthorizedSession(message: string) {
+    const { error } = await supabase.auth.signOut();
+    setMessage(error ? `${message} Session cleanup failed: ${error.message}` : message);
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
@@ -40,8 +45,7 @@ function LoginPage() {
         .eq("id", data.user.id)
         .maybeSingle();
       if (profileError || !profile) {
-        await supabase.auth.signOut();
-        setMessage(
+        await clearUnauthorizedSession(
           profileError
             ? `Could not load your staff profile: ${profileError.message}`
             : "This account does not have a staff profile.",
@@ -49,8 +53,7 @@ function LoginPage() {
         return;
       }
       if (profile.role !== "chairman" && profile.role !== "staff") {
-        await supabase.auth.signOut();
-        setMessage("This account does not have an authorized staff role.");
+        await clearUnauthorizedSession("This account does not have an authorized staff role.");
         return;
       }
 

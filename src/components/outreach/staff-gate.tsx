@@ -101,9 +101,7 @@ export function StaffGate({ children }: { children: ReactNode }) {
   }
 
   return (
-    <StaffProfileContext.Provider value={state.profile}>
-      {children}
-    </StaffProfileContext.Provider>
+    <StaffProfileContext.Provider value={state.profile}>{children}</StaffProfileContext.Provider>
   );
 }
 

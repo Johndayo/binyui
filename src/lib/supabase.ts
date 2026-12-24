@@ -33,11 +33,7 @@ type OutreachDatabase = {
         Omit<StaffProfile, "created_at"> & { created_at?: string },
         Partial<Omit<StaffProfile, "id">>
       >;
-      missions_reports: Table<
-        MissionReportRow,
-        MissionReportInsert,
-        Partial<MissionReportInsert>
-      >;
+      missions_reports: Table<MissionReportRow, MissionReportInsert, Partial<MissionReportInsert>>;
     };
     Views: Record<never, never>;
     Functions: Record<never, never>;
@@ -48,13 +44,10 @@ type OutreachDatabase = {
 
 const supabaseUrl = import.meta.env["VITE_SUPABASE_URL"];
 const supabaseKey =
-  import.meta.env["VITE_SUPABASE_ANON_KEY"] ||
-  import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+  import.meta.env["VITE_SUPABASE_ANON_KEY"] || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
 
 if (!supabaseUrl || !supabaseKey) {
-  throw new Error(
-    "Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.",
-  );
+  throw new Error("Supabase is not configured. Set VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY.");
 }
 
 const isBrowser = typeof window !== "undefined";

@@ -8,12 +8,7 @@ import { pageHead } from "@/lib/outreach";
 import type { MissionSubmission } from "@/lib/missions";
 import { supabase } from "@/lib/supabase";
 
-const reviewStatuses: MissionSubmission["status"][] = [
-  "pending",
-  "approved",
-  "rejected",
-  "draft",
-];
+const reviewStatuses: MissionSubmission["status"][] = ["pending", "approved", "rejected", "draft"];
 
 export const Route = createFileRoute("/admin")({
   head: () =>
@@ -25,11 +20,7 @@ function AdminPage() {
   const location = useLocation();
   const isSubmitRoute = location.pathname.replace(/\/+$/, "") === "/admin/submit";
 
-  return (
-    <StaffGate>
-      {isSubmitRoute ? <Outlet /> : <MissionReviewQueue />}
-    </StaffGate>
-  );
+  return <StaffGate>{isSubmitRoute ? <Outlet /> : <MissionReviewQueue />}</StaffGate>;
 }
 
 function MissionReviewQueue() {
@@ -97,7 +88,9 @@ function MissionReviewQueue() {
         .select("*")
         .single();
       if (error) {
-        setMessage(`Could not ${status === "approved" ? "approve" : "reject"} submission: ${error.message}`);
+        setMessage(
+          `Could not ${status === "approved" ? "approve" : "reject"} submission: ${error.message}`,
+        );
         return;
       }
       setSubmissions((items) => items.map((item) => (item.id === id ? data : item)));

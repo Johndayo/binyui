@@ -5,11 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { PageIntro } from "@/components/outreach/shared";
 import { useStaffProfile } from "@/components/outreach/staff-gate";
 import { pageHead } from "@/lib/outreach";
-import {
-  missionPdfAccept,
-  missionPhotoAccept,
-  missionSubmissionTypes,
-} from "@/lib/missions";
+import { missionPdfAccept, missionPhotoAccept, missionSubmissionTypes } from "@/lib/missions";
 import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/admin/submit")({
@@ -147,9 +143,7 @@ function MissionSubmissionForm() {
           return;
         }
         uploaded.push({ bucket: "mission-photos", path });
-        photoUrls.push(
-          supabase.storage.from("mission-photos").getPublicUrl(path).data.publicUrl,
-        );
+        photoUrls.push(supabase.storage.from("mission-photos").getPublicUrl(path).data.publicUrl);
       }
 
       const { error } = await supabase.from("missions_reports").insert({
@@ -277,7 +271,9 @@ function MissionSubmissionForm() {
               />
               <span className="upload-help">
                 WEBP, JPG, JPEG, or PNG only.{" "}
-                {photos.length ? photos.map((photo) => photo.name).join(", ") : "No photos selected."}
+                {photos.length
+                  ? photos.map((photo) => photo.name).join(", ")
+                  : "No photos selected."}
               </span>
               {photoError && (
                 <span className="field-error" id="mission-photos-error" role="alert">
@@ -294,7 +290,10 @@ function MissionSubmissionForm() {
               {!busy && <ArrowUpRight size={17} />}
             </button>
             {feedback && (
-              <p className={`form-feedback ${feedback.startsWith("Your submission") ? "success" : ""}`} role="status">
+              <p
+                className={`form-feedback ${feedback.startsWith("Your submission") ? "success" : ""}`}
+                role="status"
+              >
                 {feedback}
               </p>
             )}
