@@ -68,6 +68,7 @@ export function Header() {
           </Link>
           <Link to="/about">About Us</Link>
           <Link to="/programs">Programs</Link>
+          <Link to="/missions">Missions &amp; Reports</Link>
           <Link to="/volunteer">Volunteer</Link>
           <Link to="/contact">Contact</Link>
         </nav>
@@ -86,6 +87,7 @@ export function Header() {
           <Link to="/">Home</Link>
           <Link to="/about">About Us</Link>
           <Link to="/programs">Programs</Link>
+          <Link to="/missions">Missions &amp; Reports</Link>
           <Link to="/volunteer">Volunteer</Link>
           <Link to="/contact">Contact</Link>
         </nav>
@@ -114,6 +116,7 @@ export function Footer() {
           <Link to="/">Home</Link>
           <Link to="/about">About Us</Link>
           <Link to="/programs">What We Do</Link>
+          <Link to="/missions">Missions &amp; Reports</Link>
           <Link to="/" hash="programs">
             Our Impact
           </Link>

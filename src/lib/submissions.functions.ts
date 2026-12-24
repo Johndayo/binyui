@@ -8,7 +8,12 @@ export const submitContact = createServerFn({ method: 'POST' }).inputValidator((
 });
 export const submitVolunteer = createServerFn({ method: 'POST' }).inputValidator((data: unknown) => volunteerSchema.parse(data)).handler(async ({ data }) => {
   const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-  const { error } = await supabaseAdmin.from('volunteer_submissions').insert({ name: data.name, location: data.location, skill: data.skill, contact: data.contact });
+  const { error } = await supabaseAdmin.from('volunteer_submissions').insert({
+    name: data.name,
+    location: data.lga,
+    skill: data.skill,
+    contact: `Phone: ${data.phone}; WhatsApp: ${data.whatsappNumber}`,
+  });
   if (error) return { ok: false, message: 'We could not save your application. Please try again or contact us on WhatsApp.' };
   return { ok: true, message: 'Your volunteer application has been saved. Thank you for choosing to serve.' };
 });

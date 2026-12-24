@@ -52,6 +52,26 @@ export const programs = [
     icon: "training",
   },
 ];
+export const crossRiverLGAs = [
+  "Abi",
+  "Akamkpa",
+  "Akpabuyo",
+  "Bakassi",
+  "Bekwarra",
+  "Biase",
+  "Boki",
+  "Calabar Municipal",
+  "Calabar South",
+  "Etung",
+  "Ikom",
+  "Obanliku",
+  "Obubra",
+  "Obudu",
+  "Odukpani",
+  "Ogoja",
+  "Yakurr",
+  "Yala",
+] as const;
 const name = z.string().trim().min(2, "Please enter your name.").max(100);
 const trap = z.string().max(200).default("");
 export const contactSchema = z.object({
@@ -66,9 +86,21 @@ export const contactSchema = z.object({
 });
 export const volunteerSchema = z.object({
   name,
-  location: z.string().trim().min(2, "Please enter your location.").max(150),
+  lga: z.enum(crossRiverLGAs, { error: "Please select your Local Government Area." }),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^\+?[\d\s()-]{7,25}$/, "Please enter a valid phone number.")
+    .refine((value) => value.replace(/\D/g, "").length >= 7, "Please enter a valid phone number."),
+  whatsappNumber: z
+    .string()
+    .trim()
+    .regex(/^\+?[\d\s()-]{7,25}$/, "Please enter a valid WhatsApp number.")
+    .refine(
+      (value) => value.replace(/\D/g, "").length >= 7,
+      "Please enter a valid WhatsApp number.",
+    ),
   skill: z.string().trim().min(2, "Please enter your skill or preferred role.").max(150),
-  contact: z.string().trim().max(255).refine(value => z.email().safeParse(value).success || (/^\+?[\d\s()-]{7,25}$/.test(value) && value.replace(/\D/g, '').length >= 7), "Please enter a valid phone number or email address."),
   trap,
 });
 export function whatsapp(message: string, international = false) {
@@ -78,7 +110,7 @@ export function whatsapp(message: string, international = false) {
 export function volunteerWhatsapp(data: unknown) {
   const v = volunteerSchema.parse(data);
   return whatsapp(
-    `Hello Binyui, I would like to volunteer.\nName: ${v.name}\nLocation: ${v.location}\nSkill / role: ${v.skill}\nContact: ${v.contact}`,
+    `Hello Binyui, I would like to volunteer.\nName: ${v.name}\nPhone: ${v.phone}\nWhatsApp: ${v.whatsappNumber}\nLGA: ${v.lga}\nSkill / role: ${v.skill}`,
   );
 }
 export function pageHead(title: string, description: string) {

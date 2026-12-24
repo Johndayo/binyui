@@ -1,0 +1,94 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, FileText } from "lucide-react";
+
+import { Eyebrow, Icon, PageIntro } from "@/components/outreach/shared";
+import { photos } from "@/components/outreach/media";
+import { pageHead, programs } from "@/lib/outreach";
+
+export const Route = createFileRoute("/missions")({
+  head: () =>
+    pageHead(
+      "Missions & Reports",
+      "Explore Binyui's community health mission, the Calabar South Pilot, and program reports.",
+    ),
+  component: MissionsPage,
+});
+
+function MissionsPage() {
+  return (
+    <>
+      <PageIntro
+        eyebrow="OUR WORK IN COMMUNITY"
+        title="Missions & Reports"
+        description="A closer look at Binyui’s community health work and the programs that guide it."
+      />
+      <section className="section container">
+        <div className="mission-overview-grid">
+          <article className="report-card">
+            <span className="report-card-icon">
+              <FileText size={26} aria-hidden="true" />
+            </span>
+            <div>
+              <span className="report-status">Report pending upload</span>
+              <h2>Freedom 250 Report</h2>
+              <p>
+                The report will be available here when its PDF is added to the Binyui website.
+              </p>
+            </div>
+          </article>
+          <article className="mission-summary">
+            <Eyebrow>CALABAR SOUTH PILOT</Eyebrow>
+            <h2>Community health support, closer to home.</h2>
+            <p>
+              The pilot focuses on bringing Binyui’s existing programs closer to communities in
+              Calabar South: free medical aid, emergency response, and practical health education.
+            </p>
+            <ul className="mission-program-list">
+              {programs.map((program) => (
+                <li key={program.number}>
+                  <Icon kind={program.icon} size={19} />
+                  <span>{program.title}</span>
+                </li>
+              ))}
+            </ul>
+            <Link to="/programs" className="text-link">
+              Explore our programs <ArrowRight size={17} />
+            </Link>
+          </article>
+        </div>
+      </section>
+      <section className="section soft-band">
+        <div className="container">
+          <Eyebrow>CARE IN THE COMMUNITY</Eyebrow>
+          <h2>People at the heart of every outreach.</h2>
+          <div className="mission-gallery">
+            <figure>
+              <img
+                src={photos.care}
+                alt="A Binyui health worker checking a community member’s blood pressure"
+                loading="lazy"
+              />
+              <figcaption>Health checks and medical aid</figcaption>
+            </figure>
+            <figure>
+              <img
+                src={photos.outreach}
+                alt="Binyui volunteers supporting a community health outreach"
+                loading="lazy"
+              />
+              <figcaption>Community-based care</figcaption>
+            </figure>
+            <figure>
+              <img
+                src={photos.group}
+                alt="Community members and Binyui volunteers gathered at an outreach"
+                loading="lazy"
+              />
+              <figcaption>Working alongside local communities</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

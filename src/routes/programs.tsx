@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import { Eyebrow, Icon, PageIntro } from "@/components/outreach/shared";
+import { photos } from "@/components/outreach/media";
 import { pageHead, programs } from "@/lib/outreach";
 
 export const Route = createFileRoute("/programs")({
@@ -25,18 +26,31 @@ function ProgramsPage() {
         <div className="container program-detail-list">
           {programs.map((program) => (
             <article className="program-detail" key={program.number}>
-              <span className="program-number">{program.number}</span>
-              <div className="program-detail-icon">
-                <Icon kind={program.icon} size={28} />
+              <div className="program-detail-image">
+                <img
+                  src={
+                    program.number === "01"
+                      ? photos.care
+                      : program.number === "02"
+                        ? photos.outreach
+                        : photos.teamCare
+                  }
+                  alt="Binyui health workers serving the community"
+                  loading="lazy"
+                />
+                <span className="program-number">{program.number}</span>
               </div>
-              <div>
+              <div className="program-detail-content">
+                <span className="program-detail-icon">
+                  <Icon kind={program.icon} size={24} />
+                </span>
                 <span className="small-label">PROGRAM {program.number}</span>
-                <h2>{program.fullTitle}</h2>
+                <h2>{program.title}</h2>
                 <p>{program.description}</p>
+                <Link to="/volunteer" className="text-link">
+                  Get involved <ArrowRight size={17} />
+                </Link>
               </div>
-              <Link to="/volunteer" className="text-link">
-                Get involved <ArrowRight size={17} />
-              </Link>
             </article>
           ))}
         </div>
@@ -48,7 +62,7 @@ function ProgramsPage() {
             <h2>Good health grows when we work together.</h2>
           </div>
           <div className="inline-cta-actions">
-            <Link to="/volunteer" className="button secondary-button">
+            <Link to="/volunteer" className="button light-outline">
               Volunteer
             </Link>
           </div>
