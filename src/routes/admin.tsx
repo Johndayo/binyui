@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, Outlet, useLocation } from "@tanstack/react-router";
 import { Check, X } from "lucide-react";
 
 import { PageIntro } from "@/components/outreach/shared";
@@ -62,7 +62,12 @@ export const Route = createFileRoute("/admin")({
 });
 
 function AdminPage() {
+  const location = useLocation();
   const [submissions, setSubmissions] = useState(previewSubmissions);
+
+  if (location.pathname.replace(/\/+$/, "") === "/admin/submit") {
+    return <Outlet />;
+  }
 
   function setStatus(id: string, status: "approved" | "rejected") {
     setSubmissions((items) =>
@@ -90,6 +95,14 @@ function AdminPage() {
           UI scaffold only: these illustrative records and review decisions are not saved. This page
           is not protected by authentication.
         </p>
+        <div className="review-actions admin-route-actions">
+          <Link className="button primary" to="/admin/submit">
+            Submit an update
+          </Link>
+          <Link className="button outline" to="/login">
+            Staff sign-in
+          </Link>
+        </div>
         <div className="admin-status-grid">
           {reviewStatuses.map((status) => {
             const items = submissions.filter((item) => item.status === status);
@@ -157,6 +170,7 @@ function AdminPage() {
           })}
         </div>
       </section>
+      <Outlet />
     </>
   );
 }
