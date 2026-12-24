@@ -16,7 +16,5 @@ export type MissionSubmission = {
   published_at: string | null;
 };
 
-export const missionSubmissions: readonly MissionSubmission[] = [];
-
 export const missionPdfAccept = ".pdf,application/pdf";
 export const missionPhotoAccept = ".webp,.jpg,.jpeg,.png,image/webp,image/jpeg,image/png";

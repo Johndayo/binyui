@@ -128,6 +128,9 @@ export function Footer() {
           <Link to="/volunteer">Volunteer</Link>
           <Link to="/donate">Donate</Link>
           <Link to="/contact">Partner With Us</Link>
+          <Link to="/login" className="footer-staff-link">
+            Staff Sign-In
+          </Link>
         </div>
         <div className="footer-contact">
           <h3>Get in touch</h3>

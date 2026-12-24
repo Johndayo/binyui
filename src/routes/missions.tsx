@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { ArrowRight, FileText } from "lucide-react";
 
 import { Eyebrow, Icon, PageIntro } from "@/components/outreach/shared";
 import { photos } from "@/components/outreach/media";
 import { pageHead, programs } from "@/lib/outreach";
-import { missionSubmissions } from "@/lib/missions";
+import type { MissionSubmission } from "@/lib/missions";
+import { supabase } from "@/lib/supabase";
 
 export const Route = createFileRoute("/missions")({
   head: () =>
@@ -16,9 +18,46 @@ export const Route = createFileRoute("/missions")({
 });
 
 function MissionsPage() {
-  const approvedSubmissions = missionSubmissions.filter(
-    (submission) => submission.status === "approved",
-  );
+  const [submissions, setSubmissions] = useState<MissionSubmission[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadApprovedSubmissions() {
+      try {
+        const { data, error: queryError } = await supabase
+          .from("missions_reports")
+          .select(
+            "id,title,type,location_lga,event_date,summary,body,pdf_url,photo_urls,submitted_by,status,published_at",
+          )
+          .eq("status", "approved")
+          .order("published_at", { ascending: false });
+        if (!active) return;
+        if (queryError) {
+          setError(`Reports could not be loaded: ${queryError.message}`);
+          return;
+        }
+        setSubmissions(data);
+      } catch (queryError) {
+        if (active) {
+          setError(
+            `Reports could not be loaded: ${
+              queryError instanceof Error ? queryError.message : "request failed"
+            }`,
+          );
+        }
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+
+    void loadApprovedSubmissions();
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <>
@@ -29,8 +68,14 @@ function MissionsPage() {
       />
       <section className="section container">
         <div className="mission-overview-grid">
-          {approvedSubmissions.length ? (
-            approvedSubmissions.map((submission) => (
+          {loading ? (
+            <p role="status">Loading approved reports…</p>
+          ) : error ? (
+            <p className="form-feedback" role="alert">
+              {error}
+            </p>
+          ) : submissions.length ? (
+            submissions.map((submission) => (
               <article className="report-card" key={submission.id}>
                 <span className="report-card-icon">
                   <FileText size={26} aria-hidden="true" />
@@ -38,16 +83,30 @@ function MissionsPage() {
                 <div>
                   <span className="report-status">{submission.type.replaceAll("_", " ")}</span>
                   <h2>{submission.title}</h2>
+                  <span className="report-location">
+                    {submission.location_lga} · {submission.event_date}
+                  </span>
                   <p>{submission.summary}</p>
+                  <p>{submission.body}</p>
                   {submission.pdf_url && (
-                    <a className="button light-outline" href={submission.pdf_url}>
-                      View report
+                    <a
+                      className="button light-outline"
+                      href={submission.pdf_url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      View report PDF
                     </a>
                   )}
                   {submission.photo_urls.length > 0 && (
                     <div className="mission-gallery">
-                      {submission.photo_urls.map((photoUrl) => (
-                        <img src={photoUrl} alt="" key={photoUrl} loading="lazy" />
+                      {submission.photo_urls.map((photoUrl, index) => (
+                        <img
+                          src={photoUrl}
+                          alt={`${submission.title}, photo ${index + 1}`}
+                          key={photoUrl}
+                          loading="lazy"
+                        />
                       ))}
                     </div>
                   )}
