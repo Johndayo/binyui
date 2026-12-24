@@ -3,6 +3,10 @@ import { useEffect, useState } from "react";
 import { ArrowRight, FileText } from "lucide-react";
 
 import { Eyebrow, Icon, PageIntro } from "@/components/outreach/shared";
+import {
+  MissionReportCard,
+  MissionReportDialog,
+} from "@/components/outreach/mission-report";
 import { photos } from "@/components/outreach/media";
 import { pageHead, programs } from "@/lib/outreach";
 import type { MissionSubmission } from "@/lib/missions";
@@ -23,6 +27,7 @@ function MissionsPage() {
   const [submissions, setSubmissions] = useState<PublicMissionSubmission[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [previewSubmission, setPreviewSubmission] = useState<PublicMissionSubmission | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -78,42 +83,11 @@ function MissionsPage() {
             </p>
           ) : submissions.length ? (
             submissions.map((submission) => (
-              <article className="report-card" key={submission.id}>
-                <span className="report-card-icon">
-                  <FileText size={26} aria-hidden="true" />
-                </span>
-                <div>
-                  <span className="report-status">{submission.type.replaceAll("_", " ")}</span>
-                  <h2>{submission.title}</h2>
-                  <span className="report-location">
-                    {submission.location_lga} · {submission.event_date}
-                  </span>
-                  <p>{submission.summary}</p>
-                  <p>{submission.body}</p>
-                  {submission.pdf_url && (
-                    <a
-                      className="button light-outline"
-                      href={submission.pdf_url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      View report PDF
-                    </a>
-                  )}
-                  {submission.photo_urls.length > 0 && (
-                    <div className="mission-gallery">
-                      {submission.photo_urls.map((photoUrl, index) => (
-                        <img
-                          src={photoUrl}
-                          alt={`${submission.title}, photo ${index + 1}`}
-                          key={photoUrl}
-                          loading="lazy"
-                        />
-                      ))}
-                    </div>
-                  )}
-                </div>
-              </article>
+              <MissionReportCard
+                key={submission.id}
+                submission={submission}
+                onReadMore={() => setPreviewSubmission(submission)}
+              />
             ))
           ) : (
             <article className="report-card">
@@ -182,6 +156,12 @@ function MissionsPage() {
           </div>
         </div>
       </section>
+      {previewSubmission && (
+        <MissionReportDialog
+          submission={previewSubmission}
+          onClose={() => setPreviewSubmission(null)}
+        />
+      )}
     </>
   );
 }

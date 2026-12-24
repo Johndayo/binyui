@@ -3,12 +3,23 @@ import { createFileRoute, Link, Outlet, useLocation, useRouter } from "@tanstack
 import { Check, LogOut, X } from "lucide-react";
 
 import { AdminAnalytics } from "@/components/outreach/admin-analytics";
+import {
+  MissionCover,
+  MissionReportDialog,
+  type MissionReportCardData,
+} from "@/components/outreach/mission-report";
 import { PageIntro } from "@/components/outreach/shared";
 import { StaffGate, useStaffProfile } from "@/components/outreach/staff-gate";
 import { TeamManagement } from "@/components/outreach/team-management";
 import { VolunteerDirectory } from "@/components/outreach/volunteer-directory";
 import { pageHead } from "@/lib/outreach";
 import type { MissionSubmission } from "@/lib/missions";
+import {
+  getMissionDisplayType,
+  getMissionTypeLabel,
+  parseMissionBody,
+  serializeMissionBody,
+} from "@/lib/mission-content";
 import { supabase, type VolunteerSubmissionRow } from "@/lib/supabase";
 
 type AdminMissionSubmission = MissionSubmission & { created_at: string };
@@ -72,6 +83,8 @@ function MissionReviewQueue() {
   const [volunteersError, setVolunteersError] = useState("");
   const [workingId, setWorkingId] = useState<string | null>(null);
   const [actionMessage, setActionMessage] = useState("");
+  const [rejectionNotes, setRejectionNotes] = useState<Record<string, string>>({});
+  const [previewSubmission, setPreviewSubmission] = useState<MissionReportCardData | null>(null);
   const [period, setPeriod] = useState<Period>("weekly");
   const [activeTab, setActiveTab] = useState<AdminTab>("missions");
   const canViewVolunteers = profile.role === "chairman";
@@ -126,15 +139,29 @@ function MissionReviewQueue() {
     };
   }, [profile.id, canViewVolunteers]);
 
-  async function setStatus(id: string, status: "approved" | "rejected") {
+  async function setStatus(id: string, status: "approved" | "rejected", rejectionNote = "") {
     setWorkingId(id);
     setActionMessage("");
     try {
+      const currentSubmission = submissions.find((submission) => submission.id === id);
+      if (!currentSubmission) {
+        setActionMessage("This submission is no longer available. Refresh the page and try again.");
+        return;
+      }
+      const content = parseMissionBody(currentSubmission.body);
+      const body = serializeMissionBody(content.body, {
+        ...(content.displayType ? { displayType: content.displayType } : {}),
+        impactMetrics: content.impactMetrics,
+        ...(status === "rejected" && rejectionNote.trim()
+          ? { rejectionNote: rejectionNote.trim() }
+          : {}),
+      });
       const { data, error } = await supabase
         .from("missions_reports")
         .update({
           status,
           published_at: status === "approved" ? new Date().toISOString() : null,
+          body,
         })
         .eq("id", id)
         .select("*")
@@ -146,6 +173,12 @@ function MissionReviewQueue() {
         return;
       }
       setSubmissions((items) => items.map((item) => (item.id === id ? data : item)));
+      setPreviewSubmission((item) => (item?.id === id ? data : item));
+      setRejectionNotes((notes) => {
+        const nextNotes = { ...notes };
+        delete nextNotes[id];
+        return nextNotes;
+      });
     } catch (error) {
       setActionMessage(
         error instanceof Error
@@ -272,16 +305,21 @@ function MissionReviewQueue() {
                         <div className="admin-record-list">
                           {items.map((item) => (
                             <article className="admin-record" key={item.id}>
+                              <MissionCover
+                                photoUrl={item.photo_urls?.[0]}
+                                title={item.title}
+                              />
                               <div className="admin-record-heading">
                                 <div>
                                   <span className={`status-pill status-${item.status}`}>
                                     {item.status}
                                   </span>
+                                  <span className="mission-category">
+                                    {getMissionTypeLabel(getMissionDisplayType(item))}
+                                  </span>
                                   <h3>{item.title}</h3>
                                 </div>
-                                <span className="admin-record-type">
-                                  {item.type.replaceAll("_", " ")}
-                                </span>
+                                <span className="admin-record-date">{item.event_date}</span>
                               </div>
                               <p>{item.summary}</p>
                               <dl>
@@ -298,34 +336,70 @@ function MissionReviewQueue() {
                                   <dd>{item.submitted_by}</dd>
                                 </div>
                               </dl>
-                              <p className="admin-record-body">{item.body}</p>
-                              {item.pdf_url && (
-                                <a href={item.pdf_url} target="_blank" rel="noreferrer">
-                                  View attached PDF
-                                </a>
+                              {parseMissionBody(item.body).rejectionNote && (
+                                <p className="mission-rejection-note">
+                                  <strong>Revision note:</strong>{" "}
+                                  {parseMissionBody(item.body).rejectionNote}
+                                </p>
                               )}
-                              {item.photo_urls.length > 0 && (
-                                <div className="mission-gallery">
-                                  {item.photo_urls.map((photoUrl) => (
-                                    <img src={photoUrl} alt="" key={photoUrl} loading="lazy" />
-                                  ))}
-                                </div>
-                              )}
+                              <div className="review-actions">
+                                <button
+                                  className="button outline"
+                                  type="button"
+                                  onClick={() => setPreviewSubmission(item)}
+                                >
+                                  Preview
+                                </button>
+                                {item.pdf_url && (
+                                  <a
+                                    className="button outline"
+                                    href={item.pdf_url}
+                                    target="_blank"
+                                    rel="noreferrer"
+                                  >
+                                    View PDF
+                                  </a>
+                                )}
+                              </div>
                               {canViewVolunteers && item.status === "pending" && (
                                 <div className="review-actions">
+                                  <label className="field rejection-note-field">
+                                    Optional revision note
+                                    <textarea
+                                      value={rejectionNotes[item.id] ?? ""}
+                                      maxLength={240}
+                                      rows={2}
+                                      aria-label={`Optional rejection note for ${item.title}`}
+                                      onChange={(event) =>
+                                        setRejectionNotes((notes) => ({
+                                          ...notes,
+                                          [item.id]: event.target.value,
+                                        }))
+                                      }
+                                    />
+                                    <span className="upload-help">
+                                      {(rejectionNotes[item.id] ?? "").length}/240 characters
+                                    </span>
+                                  </label>
                                   <button
                                     className="button primary"
                                     type="button"
                                     disabled={workingId === item.id}
                                     onClick={() => void setStatus(item.id, "approved")}
                                   >
-                                    <Check size={16} /> Approve
+                                    <Check size={16} /> Approve &amp; Publish
                                   </button>
                                   <button
                                     className="button outline"
                                     type="button"
                                     disabled={workingId === item.id}
-                                    onClick={() => void setStatus(item.id, "rejected")}
+                                    onClick={() =>
+                                      void setStatus(
+                                        item.id,
+                                        "rejected",
+                                        rejectionNotes[item.id] ?? "",
+                                      )
+                                    }
                                   >
                                     <X size={16} /> Reject
                                   </button>
@@ -361,6 +435,12 @@ function MissionReviewQueue() {
           )
         )}
       </section>
+      {previewSubmission && (
+        <MissionReportDialog
+          submission={previewSubmission}
+          onClose={() => setPreviewSubmission(null)}
+        />
+      )}
     </>
   );
 }
