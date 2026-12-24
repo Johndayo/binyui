@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, type ReactNode } from "react";
 import {
   Area,
   AreaChart,
@@ -99,7 +99,7 @@ function KpiCard({ label, value }: { label: string; value: string | number }) {
   );
 }
 
-function ChartPanel({ title, children }: { title: string; children: React.ReactNode }) {
+function ChartPanel({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="analytics-chart-panel">
       <h3>{title}</h3>
@@ -142,7 +142,11 @@ export function AdminAnalytics({
 
   const totalValue = missionsLoading ? "…" : missionsError ? "Unavailable" : missions.length;
   const countByStatus = (status: MissionSubmission["status"]) =>
-    missionsLoading ? "…" : missionsError ? "Unavailable" : missions.filter((m) => m.status === status).length;
+    missionsLoading
+      ? "…"
+      : missionsError
+        ? "Unavailable"
+        : missions.filter((m) => m.status === status).length;
 
   return (
     <section className="admin-analytics" aria-labelledby="analytics-heading">
@@ -190,7 +194,9 @@ export function AdminAnalytics({
       </div>
 
       <div className="analytics-charts">
-        <ChartPanel title={`${period === "weekly" ? "Weekly" : "Monthly"} mission & report submissions`}>
+        <ChartPanel
+          title={`${period === "weekly" ? "Weekly" : "Monthly"} mission & report submissions`}
+        >
           {missionsLoading ? (
             <p role="status">Loading mission analytics…</p>
           ) : missionsError ? null : missions.length === 0 ? (
@@ -227,7 +233,12 @@ export function AdminAnalytics({
                 <XAxis dataKey="type" tick={{ fontSize: 10 }} interval={0} />
                 <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                 <Tooltip />
-                <Bar dataKey="count" name="Submissions" fill="var(--primary)" radius={[5, 5, 0, 0]} />
+                <Bar
+                  dataKey="count"
+                  name="Submissions"
+                  fill="var(--primary)"
+                  radius={[5, 5, 0, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           )}
@@ -243,7 +254,7 @@ export function AdminAnalytics({
               <PieChart>
                 <Pie data={statuses} dataKey="value" nameKey="name" outerRadius={82} label>
                   {statuses.map((status, index) => (
-                    <Cell key={status.name} fill={statusColors[index]} />
+                    <Cell key={status.name} fill={statusColors[index] ?? "var(--primary)"} />
                   ))}
                 </Pie>
                 <Tooltip />

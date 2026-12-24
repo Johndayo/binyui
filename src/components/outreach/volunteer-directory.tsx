@@ -95,9 +95,7 @@ export function VolunteerDirectory({ volunteers, loading, error }: VolunteerDire
         </p>
       ) : filteredRows.length === 0 ? (
         <p className="admin-empty">
-          {rows.length === 0
-            ? "No volunteer submissions yet."
-            : "No volunteers match your search."}
+          {rows.length === 0 ? "No volunteer submissions yet." : "No volunteers match your search."}
         </p>
       ) : (
         <div className="volunteer-table-scroll">
@@ -124,7 +122,9 @@ export function VolunteerDirectory({ volunteers, loading, error }: VolunteerDire
         </div>
       )}
       <p className="volunteer-result-count">
-        {loading || error ? "" : `${filteredRows.length} volunteer${filteredRows.length === 1 ? "" : "s"}`}
+        {loading || error
+          ? ""
+          : `${filteredRows.length} volunteer${filteredRows.length === 1 ? "" : "s"}`}
       </p>
     </section>
   );
