@@ -36,13 +36,7 @@ function LoginPage() {
           <form className="outreach-form" onSubmit={submit}>
             <label className="field" htmlFor="staff-email">
               Email address
-              <input
-                id="staff-email"
-                name="email"
-                type="email"
-                autoComplete="username"
-                required
-              />
+              <input id="staff-email" name="email" type="email" autoComplete="username" required />
             </label>
             <label className="field" htmlFor="staff-password">
               Password

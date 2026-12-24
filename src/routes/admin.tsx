@@ -87,8 +87,8 @@ function AdminPage() {
       />
       <section className="section container">
         <p className="admin-notice" role="note">
-          UI scaffold only: these illustrative records and review decisions are not saved. This
-          page is not protected by authentication.
+          UI scaffold only: these illustrative records and review decisions are not saved. This page
+          is not protected by authentication.
         </p>
         <div className="admin-status-grid">
           {reviewStatuses.map((status) => {
@@ -104,10 +104,14 @@ function AdminPage() {
                       <article className="admin-record" key={item.id}>
                         <div className="admin-record-heading">
                           <div>
-                            <span className={`status-pill status-${item.status}`}>{item.status}</span>
+                            <span className={`status-pill status-${item.status}`}>
+                              {item.status}
+                            </span>
                             <h3>{item.title}</h3>
                           </div>
-                          <span className="admin-record-type">{item.type.replaceAll("_", " ")}</span>
+                          <span className="admin-record-type">
+                            {item.type.replaceAll("_", " ")}
+                          </span>
                         </div>
                         <p>{item.summary}</p>
                         <dl>

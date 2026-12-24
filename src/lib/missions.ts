@@ -19,5 +19,4 @@ export type MissionSubmission = {
 export const missionSubmissions: readonly MissionSubmission[] = [];
 
 export const missionPdfAccept = ".pdf,application/pdf";
-export const missionPhotoAccept =
-  ".webp,.jpg,.jpeg,.png,image/webp,image/jpeg,image/png";
+export const missionPhotoAccept = ".webp,.jpg,.jpeg,.png,image/webp,image/jpeg,image/png";
