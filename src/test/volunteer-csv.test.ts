@@ -14,7 +14,7 @@ describe("volunteer CSV export", () => {
     ]);
 
     expect(csv).toBe(
-      '\uFEFF"name","contact","notes"\r\n"Ayo, ""Ada""","+234 800 000 0000","first line\nsecond line"\r\n"\'=HYPERLINK(""https://example.com"")","",""',
+      `\uFEFF"name","contact","notes"\r\n"Ayo, ""Ada""","'+234 800 000 0000","first line\nsecond line"\r\n"'=HYPERLINK(""https://example.com"")","",""`,
     );
   });
 });
