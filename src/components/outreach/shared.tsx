@@ -4,7 +4,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  Heart,
   HeartHandshake,
   Mail,
   MapPin,
@@ -70,12 +69,8 @@ export function Header() {
           <Link to="/about">About Us</Link>
           <Link to="/programs">Programs</Link>
           <Link to="/volunteer">Volunteer</Link>
-          <Link to="/donate">Donate</Link>
           <Link to="/contact">Contact</Link>
         </nav>
-        <Link to="/donate" className="button donate header-donate">
-          <Heart size={15} /> Donate Now <Arrow />
-        </Link>
         <button
           className="menu-button"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -93,7 +88,6 @@ export function Header() {
           <Link to="/programs">Programs</Link>
           <Link to="/volunteer">Volunteer</Link>
           <Link to="/contact">Contact</Link>
-          <Link to="/donate">Donate Now</Link>
         </nav>
       )}
     </header>
@@ -126,7 +120,6 @@ export function Footer() {
         </div>
         <div>
           <h3>Get involved</h3>
-          <Link to="/donate">Donate</Link>
           <Link to="/volunteer">Volunteer</Link>
           <Link to="/contact">Partner With Us</Link>
         </div>
@@ -183,9 +176,6 @@ export function ClosingCTA() {
           <p>Every gift, every hour, every helping hand brings us closer.</p>
         </div>
         <div className="closing-actions">
-          <Link to="/donate" className="button donate">
-            Donate to Save a Life <Arrow />
-          </Link>
           <Link to="/volunteer" className="button light-outline">
             Become a Volunteer <ArrowRight size={17} />
           </Link>

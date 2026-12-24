@@ -48,9 +48,6 @@ function ProgramsPage() {
             <h2>Good health grows when we work together.</h2>
           </div>
           <div className="inline-cta-actions">
-            <Link to="/donate" className="button donate">
-              Donate Now <ArrowRight size={17} />
-            </Link>
             <Link to="/volunteer" className="button secondary-button">
               Volunteer
             </Link>

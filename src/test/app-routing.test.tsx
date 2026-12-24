@@ -16,4 +16,12 @@ describe("App routing", () => {
       expect(matches.at(-1)?.routeId, path).not.toBe(rootRouteId);
     }
   });
+
+  it("redirects the disabled donate route to home", async () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    await router.navigate({ to: "/donate" });
+
+    expect(router.state.location.pathname).toBe("/");
+  });
 });
